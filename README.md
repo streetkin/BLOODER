@@ -5,7 +5,7 @@
 
   <img src="https://img.shields.io/badge/Libreria_Skill-20_attive-ff1236?style=for-the-badge&labelColor=140407" alt="Skill attive" />
   <img src="https://img.shields.io/badge/Strumenti-7_attivi-ff1236?style=for-the-badge&labelColor=140407" alt="Strumenti attivi" />
-  <img src="https://img.shields.io/badge/Blooderskills-6_moduli-10b981?style=for-the-badge&labelColor=140407" alt="Blooderskills" />
+  <img src="https://img.shields.io/badge/Blooderskills-7_moduli-10b981?style=for-the-badge&labelColor=140407" alt="Blooderskills" />
   <img src="https://img.shields.io/badge/Licenza-MIT-fbeef0?style=for-the-badge&labelColor=140407" alt="MIT License" />
   <img src="https://img.shields.io/badge/Python-3.10+-ff4d63?style=for-the-badge&labelColor=140407" alt="Python 3.10+" />
 </div>
@@ -29,11 +29,12 @@ L'architettura è divisa in **tre reparti complementari**:
 Installa qualsiasi modulo originale **Blooderskill** direttamente nel tuo agente AI con:
 
 ```bash
-npx skills add raffaeleditullo-cloud/Blooder --skill <nome-skill>
+npx skills add streetkin/BLOODER --skill <nome-skill>
 ```
 
 | Modulo | Settore Piattaforma | Potenzia | Stato | Descrizione |
 | :--- | :--- | :--- | :--- | :--- |
+| **[`Editorial Motion 2D`](skills/editorial-motion-2d/SKILL.md)** | `Video & Motion` | motionmaxxing, sound-design, sepia | Collaudata | Regia video explainer 2D vettoriale stile Vox/Linear: camera ferma zero tremolio, sfondi dark/crema a griglia, metafore SVG animate, micro-SFX e voce eleven_v4. |
 | **[`Noir Hook Studio (4-Second Engine)`](skills/noir-hook-studio/SKILL.md)** | `Contenuti, Personal Branding & Video` | blooder-reel-kit, li-post, li-human, sepia, marketing-psychology | Collaudata | Motore editoriale Dark Noir e Regola dei 4 Secondi: da 1 fatto reale genera Post LinkedIn (ore 15:00) + Storyboard Reel 9:16 pronti. |
 | **[`Meta & Design Creative Studio`](skills/meta-creative-studio/SKILL.md)** | `Marketing, Design & Meta Ads` | ui-ux-pro-max, 21st-dev, scroll-cinema-web, anatomy, motionmaxxing, marketing-psychology, cro, sepia | Collaudata | Dal brief zero-file a idee creative, design Claude (post/siti Lovable & WordPress) e setup completo Meta Ads |
 | **[`blooder-reel-kit`](skills/blooder-reel-kit/SKILL.md)** | `Video & Media` | motionmaxxing, sound-design, sepia | Collaudata | Kit visivo 9:16 vettoriale Red Matrix con camera 3D continua, sottotitoli WordBoundary e suoni CC0 gratuiti da Openverse API. |
@@ -89,7 +90,7 @@ npx skills add raffaeleditullo-cloud/Blooder --skill <nome-skill>
 Blooder usa esclusivamente la libreria standard di **Python 3.10+** (`http.server` + `sqlite3`) con interfaccia **Red Matrix** e font locali inclusi.
 
 ```bash
-git clone https://github.com/raffaeleditullo-cloud/Blooder.git
+git clone https://github.com/streetkin/BLOODER.git
 cd Blooder
 python app.py
 ```

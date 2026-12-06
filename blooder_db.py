@@ -11,7 +11,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "blooder.db"
 SKILLS_EXPORT_DIR = BASE_DIR / "skills"
-GITHUB_REPO = "raffaeleditullo-cloud/Blooder"
+GITHUB_REPO = "streetkin/BLOODER"
 
 
 def get_connection() -> sqlite3.Connection:

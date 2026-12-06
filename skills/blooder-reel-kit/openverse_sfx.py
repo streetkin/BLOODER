@@ -16,7 +16,7 @@ def search_cc0(query: str, page_size: int = 5) -> list[dict]:
     })
     req = urllib.request.Request(
         f"{API_URL}?{params}",
-        headers={"User-Agent": "BlooderReelKit/1.0 (+https://github.com/raffaeleditullo-cloud/Blooder)"},
+        headers={"User-Agent": "BlooderReelKit/1.0 (+https://github.com/streetkin/BLOODER)"},
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
         data = json.loads(resp.read().decode("utf-8"))

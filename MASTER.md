@@ -97,7 +97,7 @@ Per mantenere l'arsenale pulito ed evitare confusione, **scartiamo o sostituiamo
 
 ## 5. Stato del Progetto & Prossimi Passi
 
-- **Repository GitHub collegato e allineato (`main`):** `https://github.com/raffaeleditullo-cloud/Blooder` (Licenza MIT, vetrina `README.md` auto-generata con loghi Red Matrix e controllo automatico anti-chiavi attivo in `sync_libreria.py`).
+- **Repository GitHub collegato e allineato (`main`):** `https://github.com/streetkin/BLOODER` (Licenza MIT, vetrina `README.md` auto-generata con loghi Red Matrix e controllo automatico anti-chiavi attivo in `sync_libreria.py`).
 - **Tre Blooderskills pubblicate e collaudate (`skills/`):**
   1. **`FatturaPA X-Ray`** (`skills/fatturapa-xray/`) — motore deterministico Python zero-dipendenze (`scripts/xray_fatture.py`) + Laboratorio Visivo Interattivo (`static/labs/fatturapa-xray.html`).
   2. **`Scroll Cinema Web`** (`skills/scroll-cinema-web/`) — trasforma brevi video AI in siti web 60fps controllati dallo scroll su HTML5 Canvas Retina, con taglio automatico WebP Desktop/Mobile e controllo budget MB (`scripts/estrai_sequenza_webp.py`).

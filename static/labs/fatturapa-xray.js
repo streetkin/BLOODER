@@ -597,7 +597,7 @@ function answerQuiz(btn, isCorrect) {
 
 async function copyReadyPrompt() {
   const txt = [
-    'npx skills add raffaeleditullo-cloud/Blooder --skill fatturapa-xray',
+    'npx skills add streetkin/BLOODER --skill fatturapa-xray',
     '',
     '# Poi scrivi in chat al tuo agente AI:',
     '"Usa fatturapa-xray sulla mia cartella fatture XML: trovami rincari nascosti dei fornitori, eventuali errori SdI/bollo e calcola il mio netto vero tolte le tasse."'
