@@ -37,14 +37,19 @@ SKILL_ROOTS = [
 # Mappa deterministica leggera per blooder_recommend (parole chiave -> slug + motivo)
 ROUTES: list[tuple[list[str], list[str], str]] = [
     (
+        ["10%", "original", "scontat", "clich", "verbalized", "sampling", "bias", "fuori dagli schem", "creativ", "format"],
+        ["verbalized-sampling-10", "sepia", "li-post"],
+        "Motore anti-cliché sotto la soglia del 10% (Verbalized Sampling) per rompere il Typicality Bias.",
+    ),
+    (
         ["video", "explainer", "reel", "motion", "animat", "spot", "promo"],
         ["editorial-motion-2d", "blooder-reel-kit", "motionmaxxing", "sound-design"],
         "Regia video 2D ferma zero tremolio, Reel 9:16 e audio/micro-SFX sincronizzati.",
     ),
     (
         ["linkedin", "post", "comment", "carosell", "dm", "profilo", "hook", "noir"],
-        ["noir-hook-studio", "li-post", "li-comment", "li-human", "sepia"],
-        "Contenuti ad alta ritenzione, commenti autorevoli e prosa naturale senza tono AI.",
+        ["verbalized-sampling-10", "noir-hook-studio", "li-post", "li-comment", "li-human", "sepia"],
+        "Contenuti ad alta ritenzione sotto soglia 10%, commenti autorevoli e prosa naturale senza tono AI.",
     ),
     (
         ["meta", "ads", "campagn", "utm", "inserzion", "landing", "conversion", "cro"],

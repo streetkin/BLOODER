@@ -19,7 +19,7 @@ Prima di prendere una decisione tecnica o strategica, giudicare nuovi link/Reel,
 - **Sicurezza Codice & Patch Vulnerabilità:** `.agents/vendor_skills/find-security-vulnerabilities-in-code/SKILL.md` (*Strix*)
 - **Analisi Video, Ricerca Web, Scraping & API:** `.agents/vendor_skills/watch/SKILL.md`, `agent-reach/SKILL.md`, `scrapling/SKILL.md`, `reverse-api-engineer/SKILL.md`
 - **3D, Gaming 2D & Audio Video:** `.agents/skills/blender-officina/SKILL.md`, `.agents/vendor_skills/pixelfx/SKILL.md`, `sound-design/SKILL.md` *(vedi anche `docs/GUIDA_SKILL_APPROVATE.md`)*
-- **Blooderskills Verticali Originali (7 moduli in `skills/`):** `editorial-motion-2d`, `blooder-reel-kit`, `noir-hook-studio`, `meta-creative-studio`, `fatturapa-xray`, `scroll-cinema-web`, `service-as-software-it`
+- **Blooderskills Verticali Originali (8 moduli in `skills/`):** `verbalized-sampling-10`, `editorial-motion-2d`, `blooder-reel-kit`, `noir-hook-studio`, `meta-creative-studio`, `fatturapa-xray`, `scroll-cinema-web`, `service-as-software-it`
 - **Server MCP Locale (in test):** `python blooder_mcp.py` (espone `blooder_recommend`, `blooder_list`, `blooder_get_skill`, `blooder_status` via stdio JSON-RPC 2.0)
 
 *(Se la cartella `.agents/vendor_skills/` non è ancora presente su disco, esegui `python attiva_arsenale.py`).*
@@ -35,3 +35,10 @@ Prima di prendere una decisione tecnica o strategica, giudicare nuovi link/Reel,
 - **Privacy e Sicurezza GitHub (`streetkin/BLOODER` è pubblico):**
   - Qualsiasi documento con nomi privati, percorsi personali o analisi riservate va salvato **solo** in `_privato/` (protetto da `.gitignore`).
   - Mai inserire chiavi API o segreti nei file tracciati; usa `.\salva_progetto.bat --auto` per eseguire il controllo integrità SQLite e lo scanner anti-chiavi prima del push.
+
+## 4. Badge Visivi Obbligatori (BLOODER & HEXAD)
+Mostra i badge in testa alla risposta **esclusivamente** quando nel turno corrente hai realmente invocato un tool MCP o applicato una skill/protocollo di quel sistema (mai come decorazione fittizia):
+- **Solo BLOODER**: `![BLOODER](file:///c:/Users/stree/.gemini/config/assets/blooder_badge_24.png) **BLOODER** · <tool o skill usate>`
+- **Solo HEXAD**: `![HEXAD](file:///c:/Users/stree/.gemini/config/assets/hexad_badge_24.png) **HEXAD** · <tool o controllo eseguito>`
+- **Entrambi nello stesso turno**: `![HEXAD](file:///c:/Users/stree/.gemini/config/assets/hexad_badge_24.png) **HEXAD** · <tool/controllo>  |  ![BLOODER](file:///c:/Users/stree/.gemini/config/assets/blooder_badge_24.png) **BLOODER** · <tool/skill>`
+- Se nel turno non hai usato né tool né skill di uno dei due sistemi, non mostrare il relativo badge.

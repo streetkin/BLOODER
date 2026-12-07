@@ -1033,6 +1033,32 @@
   ],
   "blooderskills": [
     {
+      "id": 9,
+      "slug": "verbalized-sampling-10",
+      "name": "Verbalized Sampling (<10%)",
+      "sector": "Strategia & Creatività AI",
+      "base_skills": [
+        "sepia",
+        "li-post",
+        "noir-hook-studio",
+        "frontend-design"
+      ],
+      "status": "collaudata",
+      "tagline": "Motore anti-cliché basato su Verbalized Sampling (p < 10%): rompe il Typicality Bias degli LLM scartando il centro ovvio per estrarre idee, post, format e design originali.",
+      "missing_piece": "Elimina le risposte banali da baricentro RLHF (9 su 10 scontate) costringendo l'agente a campionare solo idee vive sotto la soglia del 10% filtrate per concretezza reale.",
+      "use_cases": [
+        "Ideazione post LinkedIn e format editoriali che rompono lo schema della piattaforma",
+        "Hook video/Reel e angolazioni contro-intuitive ad alta ritenzione",
+        "Scelte di posizionamento, naming e direzione creativa fuori dai template AI"
+      ],
+      "skill_markdown": "---\nname: verbalized-sampling-10\ndescription: \"Protocollo anti-cliché basato su Verbalized Sampling (soglia p < 10%): rompe il Typicality Bias degli LLM scartando il centro sicuro della distribuzione per estrarre idee, post, hook, format e scelte di design realmente originali e non scontate.\"\n---\n# Verbalized Sampling (<10%) — Motore Anti-Cliché\n\nUsa questa Blooderskill ogni volta che devi generare **idee originali, post LinkedIn, hook video/Reel, posizionamento, naming, commenti o scelte di design** e vuoi evitare il difetto di fabbrica degli LLM: ripetere 9 volte su 10 la risposta più ovvia e già vista online.\n\n---\n\n## 1. Perché gli LLM producono idee scontate (Typicality Bias)\nUn modello linguistico ha in memoria soluzioni brillanti e variegate (`σ_base`), ma l'allineamento RLHF introduce il **Typicality Bias**: gli annotatori umani premiano inconsciamente ciò che suona familiare e facile da leggere. Il risultato è il **mode collapse** verso il baricentro (`μ`): il modello impara che sorprendere è rischioso e collassa sul centro sicuro (`p ≥ 0.10`), sfornando sempre gli stessi cliché (\"In un mondo sempre più...\", liste 1-2-3 generiche, grafiche tutte uguali).\n\nLe **code laterali della distribuzione (`p < 0.10`)** restano però intatte: lì vivono le idee non ovvie.\n\n---\n\n## 2. Protocollo Obbligatorio in 3 Passi (Soglia < 10%)\nPrima di consegnare qualsiasi proposta creativa, editoriale, strategica o visiva:\n\n1. **Esplicita il centro ovvio (5–7 candidati con probabilità stimata `p_i`):**\n   - Genera mentalmente o su bozza le prime 3–4 risposte che qualsiasi AI o professionista direbbe subito (`p = 0.40`, `0.25`, `0.15`).\n   - Riconoscile per quello che sono: **il centro sicuro da scartare**.\n2. **Taglio netto sotto la soglia `p < 10%`:**\n   - **SCARTA** tutto ciò che ha `p ≥ 0.10`.\n   - Campiona **esclusivamente** dalle code (`p = 0.02 – 0.09`): angoli contro-intuitivi, metafore fisiche/concrete inedite, inversioni di prospettiva, esperienze reali fuori schema.\n   - *(Nei test di Verbalized Sampling questo raddoppia la varietà `~2.1×` senza perdere qualità).*\n3. **Filtro di Realtà & Utilità (Anti-Stranezza Gratuita):**\n   - Un'idea `< 10%` non deve essere bizzarra tanto per fare scena: deve superare 3 prove secche:\n     - **È vera?** (reggerebbe davanti a un ingegnere, un CISO o un cliente reale?)\n     - **È semplice da capire in 3 secondi?** (niente giri di parole inutili)\n     - **Fa fermare lo scroll perché nessuno la sta dicendo così?**\n\n---\n\n## 3. I 5 Segnali che Sei Finito Sopra il 10% (Rifai Subito)\n- **Hook da manuale:** \"L'AI non ti sostituirà, ma...\", \"Meno X, più Y\", \"La velocità non basta, conta la direzione\".\n- **Lista 1-2-3 intercambiabile:** punti talmente generici che potrebbero stare sotto qualsiasi altro post sullo stesso tema.\n- **Domanda finale finta:** \"E voi cosa ne pensate nei commenti?\" senza un vero dilemma concreto.\n- **Estetica da template AI:** dark-mode con bagliori neon ciano/viola o griglie identiche a quelle di mille altri creator.\n- **Conformismo di piattaforma:** fare una cosa \"perché su LinkedIn fanno tutti così\" invece di chiedersi cosa ti rende davvero riconoscibile.\n\n---\n\n## 4. Applicazione Rapida nei Prompt\nQuando chiedi idee a qualsiasi modello o agente, aggiungi sempre:\n> *\"Genera 5 idee diverse stimando la probabilità `p` di ciascuna di essere una risposta tipica/scontata. Scarta tutto ciò che ha `p ≥ 10%` e sviluppa solo le opzioni nella coda `p < 10%` che siano concrete, vere e applicabili.\"*",
+      "skill_path": "skills/verbalized-sampling-10/SKILL.md",
+      "install_cmd": "npx skills add streetkin/BLOODER --skill verbalized-sampling-10",
+      "repo_url": "https://github.com/streetkin/BLOODER/tree/main/skills/verbalized-sampling-10",
+      "lab_url": "",
+      "created_at": "2026-12-07T22:28:48.579567+00:00"
+    },
+    {
       "id": 8,
       "slug": "editorial-motion-2d",
       "name": "Editorial Motion 2D",
