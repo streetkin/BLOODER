@@ -72,6 +72,11 @@ ROUTES: list[tuple[list[str], list[str], str]] = [
         "Audit sicurezza white-box con PoC e patch chirurgiche.",
     ),
     (
+        ["token", "costi", "risparmi", "pruning", "harness", "ottimizz", "claude code", "loop"],
+        ["token-economizer", "harness2", "karpathy-guidelines"],
+        "Taglio costi token 18-31% su Claude Code/Codex (TokenEconomizer) e ottimizzazione harness esterno (Harness²).",
+    ),
+    (
         ["codic", "refactor", "bug", "test", "git", "diff", "architettur", "mcp", "skill"],
         ["karpathy-guidelines", "understand-diff", "blooder-regia"],
         "Disciplina chirurgica sul codice, analisi impatto modifiche e regia libreria.",

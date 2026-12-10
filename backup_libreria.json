@@ -771,6 +771,84 @@
   ],
   "tools": [
     {
+      "id": 32,
+      "slug": "harness2",
+      "name": "Harness² (Google Cloud AI Research)",
+      "repo_url": "https://github.com/google-research/harness2",
+      "kind": "tool",
+      "category": "Ottimizzazione & Agenti AI",
+      "tagline": "Framework open-source (Apache 2.0) di Google Cloud AI Research e Northwestern per auto-migliorare l'harness esterno di un agente (prompt, guardrail, memoria, skill e tool) senza toccare i pesi del modello.",
+      "simple_explanation": "Invece di riaddestrare il modello AI, Harness² lavora sulla cornice esterna (8 file modulari: System Prompt, Guardrails, Memory, Skills, Tool Guidance, Scripts, Subagents, Middleware). Applica un ciclo ricorsivo Propose-Probe-Compose: testa varianti del workflow, tiene solo le modifiche che migliorano davvero il risultato e salva le lezioni apprese per i compiti futuri.",
+      "specs": {
+        "linguaggio": "Python / Modular Agent Harness",
+        "sistemi_operativi": "Windows, macOS, Linux",
+        "licenza": "Apache 2.0 (gratuito e open-source)",
+        "autori": "Google Cloud AI Research & Northwestern University",
+        "componenti_editabili": "8 file modulari (Prompt, Guardrails, Memory, Skills, Tools, Scripts, Subagents, Middleware)"
+      },
+      "compatible_apps": [
+        "Ottimizzazione ricorsiva di agenti AI e benchmark complessi",
+        "Riferimento architetturale per sistemi modulari stile BLOODER + HEXAD",
+        "Workflow aziendali ad alto valore da raffinare offline"
+      ],
+      "tech_keywords": [
+        "harness",
+        "google-research",
+        "self-improving",
+        "propose-probe-compose",
+        "guardrails",
+        "memory",
+        "skills",
+        "agents",
+        "apache-2.0"
+      ],
+      "cost_saving": "Evita fine-tuning costosi sui modelli migliorando direttamente l'architettura esterna di prompt, memoria e skill.",
+      "honest_tradeoffs": "Non e davvero a costo zero se usi API a pagamento: eseguire 5-10 cicli paralleli Propose-Probe-Compose sullo stesso compito consuma molti piu token API rispetto a una singola chiamata. Ha senso usarlo offline per ottimizzare un workflow ad alto valore o con modelli locali/free tier, non sui compiti veloci di tutti i giorni.",
+      "install_guide": "1. Clona il repository ufficiale:\n   git clone https://github.com/google-research/harness2.git\n2. Configura il provider modello (Gemini o compatibile) e testa un task singolo prima di attivare i cicli multi-probe.",
+      "stars": 0,
+      "created_at": "2026-12-10T15:24:09.278344+00:00"
+    },
+    {
+      "id": 31,
+      "slug": "token-economizer",
+      "name": "TokenEconomizer (Microsoft & UC Berkeley)",
+      "repo_url": "https://github.com/microsoft/TokenEconomizer",
+      "kind": "tool",
+      "category": "Ottimizzazione & Agenti AI",
+      "tagline": "Controller open-source (MIT) che taglia del 18-31% i costi token di Claude Code, Codex e Copilot CLI estraendo micro-skills dalle sessioni passate e potando tool/MCP inutilizzati.",
+      "simple_explanation": "Ogni volta che riapri una chat su un progetto, l'agente AI rispende soldi per ricaricare 40 tool che non usa mai e riscoprire come lanciare i test. TokenEconomizer legge le sessioni passate sulla repository, salva cio che ha funzionato come micro-skill riutilizzabili, nasconde i tool e gli MCP inutilizzati e interrompe i loop di errore prima che svuotino il contesto.",
+      "specs": {
+        "linguaggio": "Python 3.10+ / CLI & Plugin",
+        "sistemi_operativi": "Windows, macOS, Linux",
+        "licenza": "MIT (gratuito e open-source)",
+        "paper": "arXiv:2610.22732 (UC Berkeley, Microsoft Research, Microsoft Security)",
+        "risparmio_misurato": "18.4% - 30.9% costo medio su SWE-bench"
+      },
+      "compatible_apps": [
+        "Claude Code",
+        "OpenAI Codex CLI",
+        "GitHub Copilot CLI",
+        "Repository locali con sessioni ripetute (Verbalia, Blooder, HEXAD)"
+      ],
+      "tech_keywords": [
+        "tokens",
+        "cost-control",
+        "claude-code",
+        "codex",
+        "micro-skills",
+        "tool-pruning",
+        "mcp",
+        "microsoft",
+        "berkeley",
+        "swe-bench"
+      ],
+      "cost_saving": "Riduce del 18-31% il consumo di token API e piani Pro/Max sulle repository su cui lavori piu sessioni consecutive.",
+      "honest_tradeoffs": "Rende molto su repository su cui fai sessioni ripetute; su task una-tantum il guadagno e minimo. Il modulo di failure-loop intervention usa un modello judge leggero che va configurato. Verifica sempre quali MCP vengono potati se aggiungi un nuovo flusso.",
+      "install_guide": "1. Clona il repository ufficiale:\n   git clone https://github.com/microsoft/TokenEconomizer.git\n2. Segui il setup Python 3.10+ nel README ufficiale per agganciarlo alle sessioni di Claude Code / Codex.",
+      "stars": 0,
+      "created_at": "2026-12-10T15:24:09.268729+00:00"
+    },
+    {
       "id": 30,
       "slug": "opensanctions",
       "name": "OpenSanctions",
