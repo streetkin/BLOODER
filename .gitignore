@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 _privato/
+.hexad/
 .agents/vendor_skills/
 .env
 .env.*
