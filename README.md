@@ -4,7 +4,7 @@
   <br />
 
   <img src="https://img.shields.io/badge/Libreria_Skill-20_attive-ff1236?style=for-the-badge&labelColor=140407" alt="Skill attive" />
-  <img src="https://img.shields.io/badge/Strumenti-9_attivi-ff1236?style=for-the-badge&labelColor=140407" alt="Strumenti attivi" />
+  <img src="https://img.shields.io/badge/Strumenti-10_attivi-ff1236?style=for-the-badge&labelColor=140407" alt="Strumenti attivi" />
   <img src="https://img.shields.io/badge/Blooderskills-8_moduli-10b981?style=for-the-badge&labelColor=140407" alt="Blooderskills" />
   <img src="https://img.shields.io/badge/Licenza-MIT-fbeef0?style=for-the-badge&labelColor=140407" alt="MIT License" />
   <img src="https://img.shields.io/badge/Python-3.10+-ff4d63?style=for-the-badge&labelColor=140407" alt="Python 3.10+" />
@@ -72,10 +72,11 @@ npx skills add streetkin/BLOODER --skill <nome-skill>
 
 ---
 
-## Strumenti Operativi (9 selezionati)
+## Strumenti Operativi (10 selezionati)
 
 | Strumento | Categoria | Cosa fa in una riga |
 | :--- | :--- | :--- |
+| **[Freefall](https://github.com/walidboulanouar/freefall)** | `Automazione Desktop` | Alternativa open source (MIT) a OpenAI Skydive: agente vocale + controllo schermo multi-modello con dry-run di default e kill-switch Escx2. |
 | **[Harness² (Google Cloud AI Research)](https://github.com/google-research/harness2)** | `Ottimizzazione & Agenti AI` | Framework open-source (Apache 2.0) di Google Cloud AI Research e Northwestern per auto-migliorare l'harness esterno di un agente (prompt, guardrail, memoria, skill e tool) senza toccare i pesi del modello. |
 | **[TokenEconomizer (Microsoft & UC Berkeley)](https://github.com/microsoft/TokenEconomizer)** | `Ottimizzazione & Agenti AI` | Controller open-source (MIT) che taglia del 18-31% i costi token di Claude Code, Codex e Copilot CLI estraendo micro-skills dalle sessioni passate e potando tool/MCP inutilizzati. |
 | **[OpenSanctions](https://github.com/opensanctions/opensanctions)** | `Dati Web & Ricerca` | Database aperto su sanzioni internazionali, persone esposte politicamente (PEP) e legami societari da fonti pubbliche ufficiali. |

@@ -771,6 +771,45 @@
   ],
   "tools": [
     {
+      "id": 33,
+      "slug": "freefall",
+      "name": "Freefall",
+      "repo_url": "https://github.com/walidboulanouar/freefall",
+      "kind": "tool",
+      "category": "Automazione Desktop",
+      "tagline": "Alternativa open source (MIT) a OpenAI Skydive: agente vocale + controllo schermo multi-modello con dry-run di default e kill-switch Escx2.",
+      "simple_explanation": "Freefall osserva lo schermo e ascolta la tua voce per agire sulle app del computer usando qualsiasi modello (OpenAI, Anthropic, Gemini, OpenRouter o modelli locali). Prima di toccare qualsiasi cosa parte in modalita Dry-Run (mostra dove cliccherebbe senza cliccare nulla), dichiara sempre quale provider sta ricevendo lo schermo, chiede conferma sulle azioni irreversibili (mail, pagamenti, eliminazioni, password) e si ferma all istante premendo Esc due volte.",
+      "specs": {
+        "linguaggio": "Python 3.11+ (+ SwiftUI su macOS)",
+        "sistemi_operativi": "macOS 14+ Apple Silicon (stabile), Windows & Linux (preview)",
+        "costo": "100% Gratuito (MIT) - paghi solo il modello AI scelto",
+        "difficolta": "Media (installer con verifica SHA-256 o sorgente)",
+        "skill_inspector": "CAUTION (revisione semantica manuale: dipendenze pinnate e kill-switch, ma invia lo schermo al modello scelto)"
+      },
+      "compatible_apps": [
+        "Controllo vocale di app desktop con Dry-Run preventivo",
+        "Workflow multi-modello (OpenRouter, Anthropic, OpenAI, Gemini, Ollama)",
+        "Riferimento UX per agenti computer-use con conferma umana e trasparenza uscita dati"
+      ],
+      "tech_keywords": [
+        "python",
+        "computer-use",
+        "voice",
+        "screen-agent",
+        "desktop",
+        "mit",
+        "mcp",
+        "openrouter",
+        "dry-run",
+        "windows-preview"
+      ],
+      "cost_saving": "Sostituisce agenti computer-use chiusi o in abbonamento proprietario con un client open source MIT compatibile con qualsiasi modello o LLM locale.",
+      "honest_tradeoffs": "Verdetto Skill Inspector: CAUTION. Nato per macOS Apple Silicon; su Windows e Linux e ancora in preview (MSI non firmato, uso principale da CLI). Mentre e attivo fa streaming dello schermo al modello selezionato: mai usarlo su finestre con dati riservati se collegato a modelli cloud.",
+      "install_guide": "1. Verifica sempre l ultima release su https://github.com/walidboulanouar/freefall/releases\n2. Su Windows (preview): scarica il pacchetto solo dopo aver verificato SHA256SUMS oppure clona da sorgente in ambiente isolato.\n3. Parti sempre in modalita Dry-Run (senza --live) e usa modelli locali o finestre non riservate.",
+      "stars": 30240,
+      "created_at": "2026-12-18T21:34:05.422047+00:00"
+    },
+    {
       "id": 32,
       "slug": "harness2",
       "name": "Harness² (Google Cloud AI Research)",
