@@ -7,6 +7,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "blooder.db"
@@ -365,6 +366,9 @@ def add_or_update_skill(data: dict) -> dict:
     repo_url = (data.get("repo_url") or "").strip()
     if not name or not repo_url:
         raise ValueError("Nome e link del repository sono obbligatori.")
+    parsed_url = urlparse(repo_url)
+    if parsed_url.scheme != "https" or not parsed_url.netloc or any(c.isspace() for c in repo_url):
+        raise ValueError("Il link del repository deve iniziare con https://")
 
     slug = slugify(data.get("slug") or name)
     kind = "tool" if (data.get("kind") or "").strip().lower() == "tool" else "skill"
@@ -692,7 +696,8 @@ def delete_blooderskill(bs_id: int) -> bool:
     conn.close()
     if row and row["slug"]:
         target_dir = (SKILLS_EXPORT_DIR / row["slug"]).resolve()
-        if str(target_dir).startswith(str(SKILLS_EXPORT_DIR.resolve())) and target_dir.is_dir():
+        export_root = SKILLS_EXPORT_DIR.resolve()
+        if target_dir != export_root and target_dir.is_relative_to(export_root) and target_dir.is_dir():
             shutil.rmtree(target_dir, ignore_errors=True)
     return cur.rowcount > 0
 
@@ -702,9 +707,11 @@ def sync_blooderskills_disk() -> list[str]:
     items = list_blooderskills()
     valid_slugs = {item["slug"] for item in items}
     written = [export_blooderskill_to_disk(item) for item in items]
-    for child in SKILLS_EXPORT_DIR.iterdir():
-        if child.is_dir() and child.name not in valid_slugs:
-            shutil.rmtree(child, ignore_errors=True)
+    # Con 0 Blooderskills nel DB (DB nuovo, vuoto o corrotto) non si cancella nulla da skills/.
+    if items:
+        for child in SKILLS_EXPORT_DIR.iterdir():
+            if child.is_dir() and child.name not in valid_slugs:
+                shutil.rmtree(child, ignore_errors=True)
     readme_in_skills = SKILLS_EXPORT_DIR / "README.md"
     if not items:
         readme_in_skills.write_text(

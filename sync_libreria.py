@@ -23,7 +23,20 @@ SECRET_PATTERNS = [
     ("Chiave AWS AKIA", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
     ("Chiave Privata PEM/SSH", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA |)?PRIVATE KEY-----")),
     ("Chiave Anthropic sk-ant-", re.compile(r"\bsk-ant-[A-Za-z0-9_-]{20,}\b")),
+    ("Token Hugging Face hf_", re.compile(r"\bhf_[A-Za-z0-9]{30,}\b")),
+    ("Chiave Stripe live", re.compile(r"\b[sr]k_live_[A-Za-z0-9]{20,}\b")),
 ]
+
+# Dati personali da non pubblicare (il repo è pubblico): percorsi del profilo Windows ed email.
+# Un segnaposto come C:\Users\<utente>\ non scatta.
+USER_PATH_RE = re.compile(r"\b[A-Za-z]:(?:\\{1,2}|/)Users(?:\\{1,2}|/)[A-Za-z0-9._-]+", re.IGNORECASE)
+EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
+EMAIL_ALLOWED = ("noreply.github.com", "example.com", "example.org", "example.net")
+EMAIL_ALLOWED_EXACT = {"git@github.com", "noreply@anthropic.com"}
+
+# File nuovi (non ancora tracciati) che salva_progetto.bat può aggiungere da solo.
+# Tutto il resto va aggiunto a mano con git add, dopo averlo guardato.
+AUTO_ADD_DIRS = ("skills/", "static/", "tests/", "docs/", ".agents/skills/")
 
 BINARY_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".db", ".sqlite"}
 
@@ -154,14 +167,36 @@ def build_readme(skills: list[dict], tools: list[dict], blooderskills: list[dict
     return "\n".join(lines)
 
 
+def _email_allowed(address: str) -> bool:
+    address = address.lower()
+    domain = address.rsplit("@", 1)[1]
+    return address in EMAIL_ALLOWED_EXACT or any(domain == d or domain.endswith("." + d) for d in EMAIL_ALLOWED)
+
+
+def scan_text(text: str) -> list[tuple[str, str]]:
+    """Restituisce (etichetta, inizio del valore trovato) per segreti e dati personali."""
+    hits: list[tuple[str, str]] = []
+    for label, regex in SECRET_PATTERNS:
+        m = regex.search(text)
+        if m:
+            hits.append((label, m.group(0)[:10]))
+    m = USER_PATH_RE.search(text)
+    if m:
+        hits.append(("Percorso personale C:\\Users\\", m.group(0)[:12]))
+    for m in EMAIL_RE.finditer(text):
+        if not _email_allowed(m.group(0)):
+            hits.append(("Indirizzo email", m.group(0)[:3]))
+            break
+    return hits
+
+
+def _git(*args: str) -> str:
+    return subprocess.check_output(["git", *args], cwd=BASE_DIR, text=True, encoding="utf-8")
+
+
 def scan_for_secrets() -> list[str]:
-    out = subprocess.check_output(
-        ["git", "ls-files", "--cached", "--others", "--exclude-standard"],
-        cwd=BASE_DIR,
-        text=True,
-    )
     findings: list[str] = []
-    for rel in out.splitlines():
+    for rel in _git("ls-files", "--cached", "--others", "--exclude-standard").splitlines():
         p = BASE_DIR / rel
         if not p.is_file() or p.suffix.lower() in BINARY_EXTS:
             continue
@@ -169,12 +204,22 @@ def scan_for_secrets() -> list[str]:
             text = p.read_text(encoding="utf-8", errors="ignore")
         except Exception:
             continue
-        for label, regex in SECRET_PATTERNS:
-            m = regex.search(text)
-            if m:
-                snippet = m.group(0)[:10] + "..."
-                findings.append(f"{rel} -> {label} ({snippet})")
+        for label, snippet in scan_text(text):
+            findings.append(f"{rel} -> {label} ({snippet}...)")
     return findings
+
+
+def stage_controlled() -> list[str]:
+    """Mette in stage solo: modifiche/cancellazioni di file già tracciati + file nuovi in AUTO_ADD_DIRS.
+    Restituisce i file nuovi lasciati fuori."""
+    _git("add", "--update")
+    skipped: list[str] = []
+    for rel in _git("ls-files", "--others", "--exclude-standard").splitlines():
+        if rel.startswith(AUTO_ADD_DIRS):
+            _git("add", "--", rel)
+        else:
+            skipped.append(rel)
+    return skipped
 
 
 def main() -> int:
@@ -205,14 +250,24 @@ def main() -> int:
 
     findings = scan_for_secrets()
     if findings:
-        print("[BLOCCO SICUREZZA] Rilevate possibili chiavi segrete nei file destinati a Git:")
+        print("[BLOCCO SICUREZZA] Rilevate possibili chiavi segrete o dati personali nei file destinati a Git:")
         for f in findings:
             print(f"  - {f}")
         return 2
 
+    if "--stage" in sys.argv:
+        skipped = stage_controlled()
+        staged = _git("diff", "--cached", "--name-status").strip()
+        print("[Blooder] File pronti per il commit:")
+        print(staged or "  (nessuno)")
+        if skipped:
+            print("[Blooder] File nuovi NON aggiunti (fuori dalle cartelle ammesse, aggiungili a mano se servono):")
+            for rel in skipped:
+                print(f"  - {rel}")
+
     print(
         f"[Blooder OK] DB integro | {len(skills)} skill, {len(tools)} strumenti, "
-        f"{len(blooderskills)} Blooderskills ({len(exported_files)} file in skills/) | Zero chiavi segrete rilevate."
+        f"{len(blooderskills)} Blooderskills ({len(exported_files)} file in skills/) | Zero segreti o dati personali rilevati."
     )
     return 0
 

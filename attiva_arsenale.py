@@ -6,6 +6,7 @@ Zero dipendenze esterne (solo libreria standard Python).
 """
 
 import io
+import re
 import shutil
 import urllib.request
 import zipfile
@@ -14,21 +15,24 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 VENDOR_DIR = BASE_DIR / ".agents" / "vendor_skills"
 
-# Mappa chirurgica: (owner/repo, branch, [(sottocartella_nel_repo, nome_cartella_destinazione), ...])
+# Mappa chirurgica: (owner/repo, commit SHA fissato, [(sottocartella_nel_repo, nome_cartella_destinazione), ...])
+# Gli SHA bloccano la versione scaricata: un push futuro (anche malevolo) sul ramo main non entra da solo.
+# Per aggiornare una skill: rileggi il diff sul repo, poi sostituisci lo SHA
+# (git ls-remote https://github.com/<owner>/<repo>.git refs/heads/main).
 ARSENAL_SOURCES: list[tuple[str, str, list[tuple[str, str]]]] = [
     (
         "multica-ai/andrej-karpathy-skills",
-        "main",
+        "2c606141936f1eeef17fa3043a72095b4765b9c2",
         [("skills/karpathy-guidelines", "karpathy-guidelines")],
     ),
     (
         "Nanako0129/sepia",
-        "main",
+        "c2d7c3d47bd5e4ab6bde0bcf78edd8a02526ef37",
         [("skills/sepia", "sepia")],
     ),
     (
         "Jakeschincariol/founder-skill",
-        "main",
+        "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
         [
             ("skills/founder-board", "founder-board"),
             ("skills/founder-cfo", "founder-cfo"),
@@ -39,17 +43,17 @@ ARSENAL_SOURCES: list[tuple[str, str, list[tuple[str, str]]]] = [
     ),
     (
         "mattpocock/skills",
-        "main",
+        "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         [("skills/productivity/teach", "teach")],
     ),
     (
         "wheresryan22/anatomy",
-        "main",
+        "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
         [("", "anatomy")],
     ),
     (
         "coreyhaines31/marketingskills",
-        "main",
+        "90606af73c0848bc7d86e011a2e305c83961e0b3",
         [
             ("skills/marketing-psychology", "marketing-psychology"),
             ("skills/cro", "cro"),
@@ -57,7 +61,7 @@ ARSENAL_SOURCES: list[tuple[str, str, list[tuple[str, str]]]] = [
     ),
     (
         "Egonex-AI/Understand-Anything",
-        "main",
+        "a8e7295a024648a918c4b6da1e3baed26c7d1a77",
         [
             ("understand-anything-plugin/skills/understand", "understand"),
             ("understand-anything-plugin/skills/understand-diff", "understand-diff"),
@@ -65,7 +69,7 @@ ARSENAL_SOURCES: list[tuple[str, str, list[tuple[str, str]]]] = [
     ),
     (
         "usestrix/strix",
-        "main",
+        "352d8da049f565b261fb0d9c90e52542358e51be",
         [
             ("skills/find-security-vulnerabilities-in-code", "find-security-vulnerabilities-in-code"),
             ("skills/penetration-testing-with-strix", "penetration-testing-with-strix"),
@@ -73,37 +77,37 @@ ARSENAL_SOURCES: list[tuple[str, str, list[tuple[str, str]]]] = [
     ),
     (
         "bradautomates/claude-video",
-        "main",
+        "03ceb42f7fa2c4439aca01752118044baabffb8f",
         [("skills/watch", "watch")],
     ),
     (
         "kalil0321/reverse-api-engineer",
-        "main",
+        "562e11efdb6d468d4d105b661ffe4ef4332bae2b",
         [("skills/reverse-api-engineer", "reverse-api-engineer")],
     ),
     (
         "Panniantong/agent-reach",
-        "main",
+        "3bf3f00078d32d023b3ee150906e7cd006312e8a",
         [("agent_reach/skill", "agent-reach")],
     ),
     (
         "Tejashmakwana/motionmaxxing",
-        "main",
+        "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c",
         [("", "motionmaxxing")],
     ),
     (
         "ayghri/i-have-adhd",
-        "main",
+        "658a9d0ff51e087300d864d8fa3569426337f997",
         [("skills/i-have-adhd", "i-have-adhd")],
     ),
     (
         "NVIDIA/SkillSpector",
-        "main",
+        "c41a67a6e4a1832d0af964e4880f3f930863f602",
         [("skills/skill-inspector", "skill-inspector")],
     ),
     (
         "Jakeschincariol/linkedin-agent-skill",
-        "main",
+        "add2c23882fe79180737d242ff80a5da205eda6a",
         [
             ("skills/li-profile", "li-profile"),
             ("skills/li-audit", "li-audit"),
@@ -120,7 +124,7 @@ ARSENAL_SOURCES: list[tuple[str, str, list[tuple[str, str]]]] = [
     ),
     (
         "career-ops-hq/career-ops",
-        "main",
+        "808d8b2dd9fa0f717178221cb2146ba57b85fae1",
         [(".agents/skills/career-ops", "career-ops")],
     ),
 ]
@@ -128,8 +132,10 @@ ARSENAL_SOURCES: list[tuple[str, str, list[tuple[str, str]]]] = [
 SKIP_ROOT_DIRS_FOR_FULL_REPO = {".github", "tests", "evals", "docs"}
 
 
-def download_zip(repo: str, branch: str) -> bytes:
-    url = f"https://codeload.github.com/{repo}/zip/refs/heads/{branch}"
+def download_zip(repo: str, commit_sha: str) -> bytes:
+    if not re.fullmatch(r"[0-9a-f]{40}", commit_sha):
+        raise ValueError(f"SHA non valido per {repo}: serve un commit completo di 40 caratteri")
+    url = f"https://codeload.github.com/{repo}/zip/{commit_sha}"
     req = urllib.request.Request(url, headers={"User-Agent": "Blooder-Arsenal-Installer/1.0"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.read()
@@ -155,8 +161,8 @@ def extract_skill_from_zip(zf: zipfile.ZipFile, root_prefix: str, src_subpath: s
             if top in SKIP_ROOT_DIRS_FOR_FULL_REPO or top.startswith(".git"):
                 continue
         target_path = (dest_dir / rel).resolve()
-        if not str(target_path).startswith(str(dest_dir.resolve())):
-            continue
+        if not target_path.is_relative_to(dest_dir.resolve()):
+            continue  # zip-slip: voce che uscirebbe dalla cartella di destinazione
         target_path.parent.mkdir(parents=True, exist_ok=True)
         target_path.write_bytes(zf.read(info.filename))
         count += 1
@@ -177,9 +183,9 @@ def main() -> None:
     failed = []
 
     print("[Blooder] Scaricamento e attivazione skill operative in .agents/vendor_skills/ ...")
-    for repo, branch, mappings in ARSENAL_SOURCES:
+    for repo, commit_sha, mappings in ARSENAL_SOURCES:
         try:
-            raw = download_zip(repo, branch)
+            raw = download_zip(repo, commit_sha)
             with zipfile.ZipFile(io.BytesIO(raw)) as zf:
                 names = zf.namelist()
                 if not names:

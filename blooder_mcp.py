@@ -72,11 +72,6 @@ ROUTES: list[tuple[list[str], list[str], str]] = [
         "Audit sicurezza white-box con PoC e patch chirurgiche.",
     ),
     (
-        ["token", "costi", "risparmi", "pruning", "harness", "ottimizz", "claude code", "loop"],
-        ["token-economizer", "harness2", "karpathy-guidelines"],
-        "Taglio costi token 18-31% su Claude Code/Codex (TokenEconomizer) e ottimizzazione harness esterno (Harness²).",
-    ),
-    (
         ["codic", "refactor", "bug", "test", "git", "diff", "architettur", "mcp", "skill"],
         ["karpathy-guidelines", "understand-diff", "blooder-regia"],
         "Disciplina chirurgica sul codice, analisi impatto modifiche e regia libreria.",
@@ -172,7 +167,7 @@ def _find_skill_file(slug: str) -> Path | None:
         return None
     for root in SKILL_ROOTS:
         cand = (root / clean / "SKILL.md").resolve()
-        if str(cand).startswith(str(root.resolve())) and cand.is_file():
+        if cand.is_relative_to(root.resolve()) and cand.is_file():
             return cand
     return None
 
@@ -271,13 +266,22 @@ DISPATCH = {
 }
 
 
-def handle_request(req: dict[str, Any]) -> dict[str, Any] | None:
+def _error(req_id: Any, code: int, message: str) -> dict[str, Any]:
+    return {"jsonrpc": "2.0", "id": req_id, "error": {"code": code, "message": message}}
+
+
+def handle_request(req: Any) -> dict[str, Any] | None:
+    if not isinstance(req, dict):
+        return _error(None, -32600, "Richiesta non valida: atteso un oggetto JSON-RPC.")
+    # Notifica JSON-RPC (nessun id, o metodo notifications/*): mai rispondere.
+    if "id" not in req or str(req.get("method") or "").startswith("notifications/"):
+        return None
+
     req_id = req.get("id")
     method = req.get("method")
     params = req.get("params") or {}
-
-    if method == "notifications/initialized":
-        return None
+    if not isinstance(params, dict):
+        return _error(req_id, -32602, "Parametri non validi: atteso un oggetto.")
     if method == "initialize":
         return {
             "jsonrpc": "2.0",
@@ -293,7 +297,9 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any] | None:
     if method == "tools/call":
         name = params.get("name")
         arguments = params.get("arguments") or {}
-        fn = DISPATCH.get(name)
+        if not isinstance(arguments, dict):
+            return _error(req_id, -32602, "Argomenti non validi: atteso un oggetto.")
+        fn = DISPATCH.get(name) if isinstance(name, str) else None
         if not fn:
             return {
                 "jsonrpc": "2.0",
@@ -327,20 +333,22 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
+def process_line(line: str) -> dict[str, Any] | None:
+    """Una riga stdin -> risposta JSON-RPC (None = nessuna risposta)."""
+    line = line.strip()
+    if not line:
+        return None
+    try:
+        req = json.loads(line)
+    except json.JSONDecodeError as exc:
+        return _error(None, -32700, str(exc))
+    return handle_request(req)
+
+
 def main() -> None:
     init_db()
     for raw_line in sys.stdin:
-        line = raw_line.strip()
-        if not line:
-            continue
-        try:
-            req = json.loads(line)
-        except json.JSONDecodeError as exc:
-            resp = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": str(exc)}}
-            sys.stdout.write(json.dumps(resp, ensure_ascii=False) + "\n")
-            sys.stdout.flush()
-            continue
-        resp = handle_request(req)
+        resp = process_line(raw_line)
         if resp is not None:
             sys.stdout.write(json.dumps(resp, ensure_ascii=False) + "\n")
             sys.stdout.flush()

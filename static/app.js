@@ -13,7 +13,20 @@ function esc(str) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// Argomento stringa per un handler inline (onclick="fn(...)"): l'HTML decodifica le entità
+// prima che parta il JS, quindi serve un letterale JS (JSON) e poi l'escape HTML.
+function jsArg(str) {
+  return esc(JSON.stringify(String(str ?? '')));
+}
+
+// Solo link http(s): blocca javascript:, data: e simili negli href.
+function safeUrl(url) {
+  const u = String(url ?? '').trim();
+  return /^https?:\/\//i.test(u) ? esc(u) : '#';
 }
 
 function ico(name) {
@@ -84,7 +97,7 @@ function renderCategories() {
   if (!cats.includes(activeCategory)) activeCategory = 'Tutte';
   const box = document.getElementById('category-pills');
   box.innerHTML = cats.map(c => `
-    <button class="pill ${c === activeCategory ? 'active' : ''}" onclick="setCategory('${esc(c)}')">
+    <button class="pill ${c === activeCategory ? 'active' : ''}" onclick="setCategory(${jsArg(c)})">
       ${esc(c)}
     </button>
   `).join('');
@@ -102,7 +115,7 @@ function renderToolCategories() {
   if (!cats.includes(activeToolCategory)) activeToolCategory = 'Tutte';
   const box = document.getElementById('tools-category-pills');
   box.innerHTML = cats.map(c => `
-    <button class="pill ${c === activeToolCategory ? 'active' : ''}" onclick="setToolCategory('${esc(c)}')">
+    <button class="pill ${c === activeToolCategory ? 'active' : ''}" onclick="setToolCategory(${jsArg(c)})">
       ${esc(c)}
     </button>
   `).join('');
@@ -119,7 +132,7 @@ function renderBsSectors() {
   if (!sectors.includes(activeBsSector)) activeBsSector = 'Tutti';
   const box = document.getElementById('bs-sector-pills');
   box.innerHTML = sectors.map(s => `
-    <button class="pill ${s === activeBsSector ? 'active' : ''}" onclick="setBsSector('${esc(s)}')">
+    <button class="pill ${s === activeBsSector ? 'active' : ''}" onclick="setBsSector(${jsArg(s)})">
       ${esc(s)}
     </button>
   `).join('');
@@ -346,7 +359,7 @@ function openDetail(id) {
         <span class="spacer"></span>
         <button class="btn" onclick="copyFormattedCard(${s.id})">${ico('copy')} Copia scheda</button>
         <button class="btn btn-primary" data-next>Avanti ${ico('arrow-right')}</button>
-        <a class="btn btn-primary" data-last href="${esc(s.repo_url)}" target="_blank" rel="noopener">Apri su GitHub ${ico('external')}</a>
+        <a class="btn btn-primary" data-last href="${safeUrl(s.repo_url)}" target="_blank" rel="noopener noreferrer">Apri su GitHub ${ico('external')}</a>
       </div>
     </div>
   `;
@@ -443,7 +456,7 @@ function openBsDetail(id) {
         <span class="spacer"></span>
         <button class="btn" onclick="copyBsCard(${b.id})">${ico('copy')} Copia pacchetto</button>
         <button class="btn btn-primary" data-next>Avanti ${ico('arrow-right')}</button>
-        <a class="btn btn-primary" data-last href="${esc(b.repo_url)}" target="_blank" rel="noopener">Vedi su GitHub ${ico('external')}</a>
+        <a class="btn btn-primary" data-last href="${safeUrl(b.repo_url)}" target="_blank" rel="noopener noreferrer">Vedi su GitHub ${ico('external')}</a>
       </div>
     </div>
   `;
@@ -478,7 +491,7 @@ function renderBaseSkillChips() {
   box.innerHTML = allSkills.map(s => {
     const active = selectedBaseSkills.includes(s.name);
     return `
-      <button type="button" class="chip chip-btn ${active ? 'selected' : ''}" onclick="toggleBaseSkill('${esc(s.name)}')">
+      <button type="button" class="chip chip-btn ${active ? 'selected' : ''}" onclick="toggleBaseSkill(${jsArg(s.name)})">
         ${esc(s.name)}
       </button>
     `;

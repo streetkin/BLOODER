@@ -1,21 +1,32 @@
 @echo off
 cd /d "%~dp0"
-echo [Blooder] Verifica database, controllo anti-chiavi ed esportazione catalogo...
-python sync_libreria.py
+echo [Blooder] Verifica database, controllo anti-chiavi e dati personali, esportazione catalogo...
+rem --stage aggiunge solo: modifiche a file gia tracciati + file nuovi in skills/ static/ tests/ docs/ .agents/skills/
+python sync_libreria.py --stage
 if errorlevel 1 (
-    echo [ERRORE] Controllo fallito o chiave privata rilevata! Salvataggio bloccato per sicurezza.
-    if not "%1"=="--auto" pause
+    echo [ERRORE] Controllo fallito o chiave/dato personale rilevato! Salvataggio bloccato per sicurezza.
+    if /i not "%~1"=="--auto" pause
     exit /b 1
 )
 
-git add -A
 git diff --cached --quiet
-if errorlevel 1 (
-    git commit -m "Aggiornamento libreria Blooder - %date% %time%"
-    echo [Blooder] Punto di salvataggio locale creato.
-) else (
+if not errorlevel 1 (
     echo [Blooder] Nessuna nuova modifica locale da registrare.
+    if /i not "%~1"=="--auto" pause
+    exit /b 0
 )
+
+if /i not "%~1"=="--auto" (
+    choice /C SN /M "Confermi commit e invio a GitHub dei file elencati sopra"
+    if errorlevel 2 (
+        echo [Blooder] Annullato. I file restano in stage: controlla con git status.
+        pause
+        exit /b 1
+    )
+)
+
+git commit -m "Aggiornamento libreria Blooder - %date% %time%"
+echo [Blooder] Punto di salvataggio locale creato.
 
 git remote get-url origin >nul 2>&1
 if not errorlevel 1 (
@@ -28,4 +39,4 @@ if not errorlevel 1 (
     )
 )
 
-if not "%1"=="--auto" pause
+if /i not "%~1"=="--auto" pause

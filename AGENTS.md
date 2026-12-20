@@ -38,7 +38,8 @@ Prima di prendere una decisione tecnica o strategica, giudicare nuovi link/Reel,
 
 ## 4. Badge Visivi Obbligatori (BLOODER & HEXAD)
 Mostra i badge in testa alla risposta **esclusivamente** quando nel turno corrente hai realmente invocato un tool MCP o applicato una skill/protocollo di quel sistema (mai come decorazione fittizia):
-- **Solo BLOODER**: `![BLOODER](file:///c:/Users/stree/.gemini/config/assets/blooder_badge_24.png) **BLOODER** · <tool o skill usate>`
-- **Solo HEXAD**: `![HEXAD](file:///c:/Users/stree/.gemini/config/assets/hexad_badge_24.png) **HEXAD** · <tool o controllo eseguito>`
-- **Entrambi nello stesso turno**: `![HEXAD](file:///c:/Users/stree/.gemini/config/assets/hexad_badge_24.png) **HEXAD** · <tool/controllo>  |  ![BLOODER](file:///c:/Users/stree/.gemini/config/assets/blooder_badge_24.png) **BLOODER** · <tool/skill>`
+(`<HOME>` = cartella del profilo utente locale, es. `C:/Users/<utente>`: sostituiscila al momento di mostrare il badge.)
+- **Solo BLOODER**: `![BLOODER](file:///<HOME>/.gemini/config/assets/blooder_badge_24.png) **BLOODER** · <tool o skill usate>`
+- **Solo HEXAD**: `![HEXAD](file:///<HOME>/.gemini/config/assets/hexad_badge_24.png) **HEXAD** · <tool o controllo eseguito>`
+- **Entrambi nello stesso turno**: `![HEXAD](file:///<HOME>/.gemini/config/assets/hexad_badge_24.png) **HEXAD** · <tool/controllo>  |  ![BLOODER](file:///<HOME>/.gemini/config/assets/blooder_badge_24.png) **BLOODER** · <tool/skill>`
 - Se nel turno non hai usato né tool né skill di uno dei due sistemi, non mostrare il relativo badge.

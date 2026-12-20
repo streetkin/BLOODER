@@ -12,3 +12,4 @@ _privato/
 *.p12
 *secret*
 *credentials*
+.DS_Store

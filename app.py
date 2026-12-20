@@ -24,14 +24,39 @@ from blooder_db import (
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 PORT = 8765
+MAX_BODY_BYTES = 1_000_000
+
+# Header aggiunti a ogni risposta. 'unsafe-inline' sugli script serve agli onclick di app.js.
+SECURITY_HEADERS = {
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy": (
+        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; "
+        "img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; "
+        "base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ),
+}
 
 mimetypes.add_type("font/woff2", ".woff2")
 mimetypes.add_type("image/svg+xml", ".svg")
 
 
+class RequestRejected(Exception):
+    def __init__(self, status: int, message: str) -> None:
+        super().__init__(message)
+        self.status = status
+        self.message = message
+
+
 class BlooderHandler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args) -> None:
         return
+
+    def end_headers(self) -> None:
+        for name, value in SECURITY_HEADERS.items():
+            self.send_header(name, value)
+        super().end_headers()
 
     def _send_json(self, data: object, status: int = 200) -> None:
         body = json.dumps(data, ensure_ascii=False).encode("utf-8")
@@ -41,14 +66,46 @@ class BlooderHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _origin_allowed(self) -> bool:
+        """Blocca DNS rebinding (Host) e richieste da altri siti (Origin)."""
+        port = self.server.server_address[1]
+        hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
+        if (self.headers.get("Host") or "").strip().lower() not in hosts:
+            return False
+        origin = self.headers.get("Origin")
+        return origin is None or origin.strip().lower() in {f"http://{h}" for h in hosts}
+
+    def _reject_origin(self) -> None:
+        self.close_connection = True
+        self._send_json({"error": "Origine non consentita"}, HTTPStatus.FORBIDDEN)
+
     def _read_json(self) -> dict:
-        length = int(self.headers.get("Content-Length") or 0)
-        if length == 0:
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            raise RequestRejected(HTTPStatus.BAD_REQUEST, "Content-Length non valido") from None
+        if length < 0:
+            raise RequestRejected(HTTPStatus.BAD_REQUEST, "Content-Length non valido")
+        if length > MAX_BODY_BYTES:
+            raise RequestRejected(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "Richiesta troppo grande")
+        raw = self.rfile.read(length) if length else b""
+        ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+        if ctype != "application/json":
+            raise RequestRejected(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, "Content-Type deve essere application/json")
+        if not raw:
             return {}
-        raw = self.rfile.read(length).decode("utf-8")
-        return json.loads(raw)
+        try:
+            data = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            raise RequestRejected(HTTPStatus.BAD_REQUEST, "JSON non valido") from None
+        if not isinstance(data, dict):
+            raise RequestRejected(HTTPStatus.BAD_REQUEST, "Il corpo deve essere un oggetto JSON")
+        return data
 
     def do_GET(self) -> None:
+        if not self._origin_allowed():
+            self._reject_origin()
+            return
         parsed = urlparse(self.path)
         path = parsed.path
         qs = parse_qs(parsed.query)
@@ -87,7 +144,7 @@ class BlooderHandler(BaseHTTPRequestHandler):
         # File statici della libreria (inclusi font .woff2, icone .svg, stili)
         rel = "index.html" if path in ("/", "") else path.lstrip("/")
         file_path = (STATIC_DIR / rel).resolve()
-        if not str(file_path).startswith(str(STATIC_DIR.resolve())) or not file_path.is_file():
+        if not file_path.is_relative_to(STATIC_DIR.resolve()) or not file_path.is_file():
             self._send_json({"error": "Risorsa non trovata"}, HTTPStatus.NOT_FOUND)
             return
 
@@ -106,9 +163,17 @@ class BlooderHandler(BaseHTTPRequestHandler):
         self.wfile.write(content)
 
     def do_POST(self) -> None:
+        if not self._origin_allowed():
+            self._reject_origin()
+            return
         path = urlparse(self.path).path
         try:
             payload = self._read_json()
+        except RequestRejected as exc:
+            self.close_connection = True
+            self._send_json({"error": exc.message}, exc.status)
+            return
+        try:
             if path == "/api/skills":
                 saved = add_or_update_skill(payload)
                 self._send_json(saved, HTTPStatus.CREATED)
@@ -124,17 +189,19 @@ class BlooderHandler(BaseHTTPRequestHandler):
             self._send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
 
     def do_DELETE(self) -> None:
+        if not self._origin_allowed():
+            self._reject_origin()
+            return
         path = urlparse(self.path).path
-        if path.startswith("/api/skills/"):
-            sid = int(path.removeprefix("/api/skills/").strip("/"))
-            ok = delete_skill(sid)
-            self._send_json({"deleted": ok})
-        elif path.startswith("/api/blooderskills/"):
-            bid = int(path.removeprefix("/api/blooderskills/").strip("/"))
-            ok = delete_blooderskill(bid)
-            self._send_json({"deleted": ok})
-        else:
-            self._send_json({"error": "Endpoint sconosciuto"}, HTTPStatus.NOT_FOUND)
+        for prefix, delete_fn in (("/api/skills/", delete_skill), ("/api/blooderskills/", delete_blooderskill)):
+            if path.startswith(prefix):
+                raw_id = path.removeprefix(prefix).strip("/")
+                if not (raw_id.isascii() and raw_id.isdigit()):
+                    self._send_json({"error": "ID non valido"}, HTTPStatus.BAD_REQUEST)
+                    return
+                self._send_json({"deleted": delete_fn(int(raw_id))})
+                return
+        self._send_json({"error": "Endpoint sconosciuto"}, HTTPStatus.NOT_FOUND)
 
 
 def main() -> None:
