@@ -1,6 +1,45 @@
 {
   "skills": [
     {
+      "id": 34,
+      "slug": "trailofbits-skills",
+      "name": "Trail of Bits Security Skills",
+      "repo_url": "https://github.com/trailofbits/skills",
+      "kind": "skill",
+      "category": "Sicurezza & Audit",
+      "tagline": "La suite ufficiale di skill di sicurezza di Trail of Bits per audit del codice, analisi differenziale, supply-chain e rilevamento falsi positivi senza Docker.",
+      "simple_explanation": "Trail of Bits è una delle società di sicurezza informatica più rispettate al mondo. Questo repository raccoglie skill modulari (SKILL.md) pronte per Claude Code e Antigravity: Static Analysis (CodeQL/Semgrep), Differential Review sui diff, Supply Chain Risk Auditor, Insecure Defaults, Sharp Edges e FP Check per eliminare i falsi positivi. Si affianca perfettamente a Strix e SPLINTER WALL senza richiedere Docker.",
+      "specs": {
+        "linguaggio": "Markdown SKILL.md + Python",
+        "sistemi_operativi": "Windows, macOS, Linux (100% portabile)",
+        "costo": "100% Gratuito (CC-BY-SA-4.0)",
+        "difficolta": "Facile (basta montare le cartelle skill)"
+      },
+      "compatible_apps": [
+        "Audit di sicurezza approfonditi su repository reali senza Docker",
+        "Revisione differenziale prima di merge e rilasci in produzione",
+        "Controllo dipendenze, supply-chain e configurazioni insicure di default",
+        "Affiancamento metodologico a SPLINTER WALL e Strix"
+      ],
+      "tech_keywords": [
+        "security",
+        "audit",
+        "trailofbits",
+        "static-analysis",
+        "codeql",
+        "semgrep",
+        "supply-chain",
+        "differential-review",
+        "claude-code",
+        "antigravity"
+      ],
+      "cost_saving": "Porta nel tuo agente AI la metodologia reale di audit di Trail of Bits a costo zero, evitando falsi positivi e senza il peso di container Docker.",
+      "honest_tradeoffs": "Sono skill metodologiche che guidano l'agente nell'analisi: per gli exploit dinamici in sandbox serve comunque affiancarle a strumenti attivi o test dedicati; alcuni moduli opzionali beneficiano di Semgrep/CodeQL installati.",
+      "install_guide": "1. Esplora il catalogo su https://github.com/trailofbits/skills\n2. Clona il repo o copia solo le skill che ti servono (es. differential-review, insecure-defaults, supply-chain-risk-auditor, sharp-edges) nella tua cartella skills.\n3. Richiamale prima di un audit codice o di un rilascio in produzione.",
+      "stars": 9055,
+      "created_at": "2026-12-20T10:44:52.324057+00:00"
+    },
+    {
       "id": 26,
       "slug": "career-ops",
       "name": "Career-Ops",
@@ -770,6 +809,117 @@
     }
   ],
   "tools": [
+    {
+      "id": 37,
+      "slug": "deskdive",
+      "name": "DeskDive",
+      "repo_url": "https://github.com/lymvista/DeskDive",
+      "kind": "tool",
+      "category": "Automazione Desktop",
+      "tagline": "Alternativa ultra-leggera in Rust puro (~12-16 MB, senza Electron/Chromium) a OpenAI Skydive e Freefall: controllo schermo, voce e server MCP stdio per Windows, Linux e macOS.",
+      "simple_explanation": "DeskDive permette ad agenti AI (Claude Code, Codex, Cursor, Ollama o modelli cloud) di vedere lo schermo con cattura sotto i 6 ms e interagire con mouse e tastiera usando un singolo binario Rust nativo da ~16 MB senza Electron. Include controllo vocale/testuale, ripresa manuale immediata e integrazione nativa come server MCP stdio su Windows, Linux e macOS.",
+      "specs": {
+        "linguaggio": "Rust (binario nativo ~16 MB)",
+        "sistemi_operativi": "Windows, Linux, macOS (nativo)",
+        "costo": "100% Gratuito (MIT / Apache-2.0)",
+        "difficolta": "Facile (binario release o cargo + MCP stdio)"
+      },
+      "compatible_apps": [
+        "Automazione desktop leggera nativa su Windows senza Electron",
+        "Integrazione MCP diretta con Claude Code, Codex, Cursor e Ollama",
+        "Alternativa Windows-native a Freefall per flussi computer-use"
+      ],
+      "tech_keywords": [
+        "rust",
+        "computer-use",
+        "desktop",
+        "mcp",
+        "voice",
+        "screen-capture",
+        "windows",
+        "apache-2.0",
+        "skydive-alternative"
+      ],
+      "cost_saving": "Offre un agente computer-use nativo in Rust da 16 MB con licenza permissiva Apache-2.0/MIT, evitando stack Electron pesanti o abbonamenti chiusi.",
+      "honest_tradeoffs": "Progetto giovane (v0.2.0): trattarlo con cautela (verdetto prudenziale CAUTION) perché legge lo schermo e può controllare mouse/tastiera; mai collegarlo a modelli cloud su finestre con credenziali o dati riservati.",
+      "install_guide": "1. Verifica release e sorgenti su https://github.com/lymvista/DeskDive\n2. Scarica il binario nativo per Windows (o compila da sorgente con Rust/Cargo).\n3. Collegalo come server MCP stdio o con Ollama locale in ambiente controllato.",
+      "stars": 4219,
+      "created_at": "2026-12-20T10:44:52.324057+00:00"
+    },
+    {
+      "id": 36,
+      "slug": "cyberstrike",
+      "name": "CyberStrike",
+      "repo_url": "https://github.com/CyberStrikeus/CyberStrike",
+      "kind": "tool",
+      "category": "Sicurezza & Audit",
+      "tagline": "Framework open source di penetration testing guidato da agenti AI da terminale (TypeScript/npm + MCP) compatibile con Claude, GPT, Gemini e oltre 150 modelli.",
+      "simple_explanation": "CyberStrike orchestra agenti AI specializzati (ricognizione, analisi vulnerabilità, HackBrowser, Vortex, MCP e Web UI) per condurre security assessment e generare report strutturati da terminale con validazione umana. Rappresenta un'alternativa in ecosistema TypeScript/Node agli harness pentest containerizzati.",
+      "specs": {
+        "linguaggio": "TypeScript / Node.js",
+        "sistemi_operativi": "Linux, macOS, Windows (CLI/Web UI)",
+        "costo": "Open source AGPL-3.0 (paghi i modelli AI usati)",
+        "difficolta": "Media-Avanzata (uso solo su target autorizzati)"
+      },
+      "compatible_apps": [
+        "Penetration testing e ricognizione autorizzata su app e laboratori propri",
+        "Workflow security multi-modello via MCP da terminale",
+        "Confronto e verifica di superficie esposta su ambienti di staging"
+      ],
+      "tech_keywords": [
+        "pentest",
+        "security",
+        "cyberstrike",
+        "ai-agents",
+        "mcp",
+        "typescript",
+        "offensive-security",
+        "agpl"
+      ],
+      "cost_saving": "Automatizza la fase ripetitiva di ricognizione e reporting nei test di sicurezza autorizzati senza licenze enterprise proprietarie.",
+      "honest_tradeoffs": "Licenza AGPL-3.0 (restrittiva se integrato in prodotti chiusi); parziale sovrapposizione con Strix già in libreria; da usare ESCLUSIVAMENTE su sistemi e domini di tua proprietà o con autorizzazione scritta esplicita.",
+      "install_guide": "1. Consulta il repository ufficiale: https://github.com/CyberStrikeus/CyberStrike\n2. Verifica i prerequisiti Node/npm e la configurazione dei modelli AI nel README.\n3. Eseguilo solo contro ambienti locali o target esplicitamente autorizzati.",
+      "stars": 4415,
+      "created_at": "2026-12-20T10:44:52.324057+00:00"
+    },
+    {
+      "id": 35,
+      "slug": "nvidia-personaplex",
+      "name": "NVIDIA PersonaPlex (7B Full-Duplex Voice)",
+      "repo_url": "https://github.com/NVIDIA/personaplex",
+      "kind": "tool",
+      "category": "Video & Media",
+      "tagline": "Modello vocale AI full-duplex da 7B ufficiale NVIDIA (basato su Moshi): ascolta e parla contemporaneamente in locale su GPU RTX con controllo di voce e ruolo.",
+      "simple_explanation": "A differenza dei normali assistenti vocali a turni (dove devi aspettare che finisca prima di parlare), NVIDIA PersonaPlex è un modello speech-to-speech full-duplex da 7 miliardi di parametri: ascolta mentre parla, reagisce subito se lo interrompi a metà frase e mantiene ruolo testuale e timbro vocale (18 voci pronte) per l'intera conversazione grazie a un attention sink dedicato. Gira in locale su GPU NVIDIA (anche serie RTX 50 Blackwell con CUDA 13) a zero costi API.",
+      "specs": {
+        "linguaggio": "Python / PyTorch CUDA",
+        "sistemi_operativi": "Linux (nativo), Windows (via WSL2 + CUDA)",
+        "costo": "Codice MIT gratuito + pesi NVIDIA Open Model License su Hugging Face",
+        "difficolta": "Media (richiede GPU NVIDIA, libopus e token HF gratuito)"
+      },
+      "compatible_apps": [
+        "Simulazioni vocali in tempo reale (colloqui, training, role-play tecnico)",
+        "Assistenti vocali locali a bassa latenza senza pagare API vocali cloud",
+        "Sperimentazione AI vocale locale su GPU NVIDIA RTX"
+      ],
+      "tech_keywords": [
+        "nvidia",
+        "personaplex",
+        "voice",
+        "full-duplex",
+        "speech-to-speech",
+        "moshi",
+        "rtx",
+        "cuda",
+        "local-ai",
+        "mit"
+      ],
+      "cost_saving": "Elimina i costi al minuto delle API vocali real-time cloud facendo girare un modello full-duplex 7B direttamente sulla tua GPU NVIDIA.",
+      "honest_tradeoffs": "Su GPU da 8 GB VRAM (es. RTX 5060 Laptop) richiede l'opzione --cpu-offload; prerequisiti libopus-dev più comodi su Linux/WSL2 che su Windows nativo; memoria conversazionale scorrevole di circa 2,5 minuti e qualità migliore in lingua inglese.",
+      "install_guide": "1. Accetta la licenza pesi su https://huggingface.co/nvidia/personaplex-7b-v1 e crea un HF_TOKEN gratuito.\n2. Clona https://github.com/NVIDIA/personaplex (consigliato WSL2 Ubuntu su Windows con libopus-dev).\n3. Installa PyTorch CUDA (cu130 per RTX 50xx) e pip install moshi/.\n4. Avvia con --cpu-offload su GPU da 8 GB VRAM.",
+      "stars": 12515,
+      "created_at": "2026-12-20T10:44:52.324057+00:00"
+    },
     {
       "id": 33,
       "slug": "freefall",

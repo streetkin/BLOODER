@@ -3,8 +3,8 @@
 
   <br />
 
-  <img src="https://img.shields.io/badge/Libreria_Skill-20_attive-ff1236?style=for-the-badge&labelColor=140407" alt="Skill attive" />
-  <img src="https://img.shields.io/badge/Strumenti-10_attivi-ff1236?style=for-the-badge&labelColor=140407" alt="Strumenti attivi" />
+  <img src="https://img.shields.io/badge/Libreria_Skill-21_attive-ff1236?style=for-the-badge&labelColor=140407" alt="Skill attive" />
+  <img src="https://img.shields.io/badge/Strumenti-13_attivi-ff1236?style=for-the-badge&labelColor=140407" alt="Strumenti attivi" />
   <img src="https://img.shields.io/badge/Blooderskills-8_moduli-10b981?style=for-the-badge&labelColor=140407" alt="Blooderskills" />
   <img src="https://img.shields.io/badge/Licenza-MIT-fbeef0?style=for-the-badge&labelColor=140407" alt="MIT License" />
   <img src="https://img.shields.io/badge/Python-3.10+-ff4d63?style=for-the-badge&labelColor=140407" alt="Python 3.10+" />
@@ -45,10 +45,11 @@ npx skills add streetkin/BLOODER --skill <nome-skill>
 
 ---
 
-## Libreria Skill (20 selezionate)
+## Libreria Skill (21 selezionate)
 
 | Skill | Categoria | Cosa fa in una riga |
 | :--- | :--- | :--- |
+| **[Trail of Bits Security Skills](https://github.com/trailofbits/skills)** | `Sicurezza & Audit` | La suite ufficiale di skill di sicurezza di Trail of Bits per audit del codice, analisi differenziale, supply-chain e rilevamento falsi positivi senza Docker. |
 | **[Career-Ops](https://github.com/career-ops-hq/career-ops)** | `Carriera & Personal Branding` | Assistente AI locale per ricerca lavoro: valuta gli annunci da 1 a 5 sul tuo CV, adatta il curriculum ATS e prepara le risposte. |
 | **[LinkedIn Agent Skill (11 Skill)](https://github.com/Jakeschincariol/linkedin-agent-skill)** | `Marketing & Conversioni` | 11 skill gratuite per gestire LinkedIn: ottimizzazione profilo, piano settimanale, post con 21 hook e commenti. |
 | **[SkillSpector (NVIDIA)](https://github.com/NVIDIA/SkillSpector)** | `Sicurezza & Audit` | Scanner open-source di NVIDIA che controlla skill AI, plugin e server MCP prima che tocchino il tuo PC. |
@@ -72,10 +73,13 @@ npx skills add streetkin/BLOODER --skill <nome-skill>
 
 ---
 
-## Strumenti Operativi (10 selezionati)
+## Strumenti Operativi (13 selezionati)
 
 | Strumento | Categoria | Cosa fa in una riga |
 | :--- | :--- | :--- |
+| **[DeskDive](https://github.com/lymvista/DeskDive)** | `Automazione Desktop` | Alternativa ultra-leggera in Rust puro (~12-16 MB, senza Electron/Chromium) a OpenAI Skydive e Freefall: controllo schermo, voce e server MCP stdio per Windows, Linux e macOS. |
+| **[CyberStrike](https://github.com/CyberStrikeus/CyberStrike)** | `Sicurezza & Audit` | Framework open source di penetration testing guidato da agenti AI da terminale (TypeScript/npm + MCP) compatibile con Claude, GPT, Gemini e oltre 150 modelli. |
+| **[NVIDIA PersonaPlex (7B Full-Duplex Voice)](https://github.com/NVIDIA/personaplex)** | `Video & Media` | Modello vocale AI full-duplex da 7B ufficiale NVIDIA (basato su Moshi): ascolta e parla contemporaneamente in locale su GPU RTX con controllo di voce e ruolo. |
 | **[Freefall](https://github.com/walidboulanouar/freefall)** | `Automazione Desktop` | Alternativa open source (MIT) a OpenAI Skydive: agente vocale + controllo schermo multi-modello con dry-run di default e kill-switch Escx2. |
 | **[Harness² (Google Cloud AI Research)](https://github.com/google-research/harness2)** | `Ottimizzazione & Agenti AI` | Framework open-source (Apache 2.0) di Google Cloud AI Research e Northwestern per auto-migliorare l'harness esterno di un agente (prompt, guardrail, memoria, skill e tool) senza toccare i pesi del modello. |
 | **[TokenEconomizer (Microsoft & UC Berkeley)](https://github.com/microsoft/TokenEconomizer)** | `Ottimizzazione & Agenti AI` | Controller open-source (MIT) che taglia del 18-31% i costi token di Claude Code, Codex e Copilot CLI estraendo micro-skills dalle sessioni passate e potando tool/MCP inutilizzati. |
