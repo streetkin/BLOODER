@@ -810,6 +810,46 @@
   ],
   "tools": [
     {
+      "id": 38,
+      "slug": "colibri",
+      "name": "Colibrì (JustVugg)",
+      "repo_url": "https://github.com/JustVugg/colibri",
+      "kind": "tool",
+      "category": "Ottimizzazione & Agenti AI",
+      "tagline": "Motore di inferenza AI gerarchico in C puro (Apache 2.0) che fa girare modelli MoE enormi e generazione immagini (Qwen-Image-2.1) su PC consumer combinando VRAM CUDA, RAM e SSD NVMe.",
+      "simple_explanation": "Creato dall'ingegnere italiano Vincenzo Fornaro (JustVugg), Colibrì tratta VRAM, RAM di sistema e disco NVMe come un'unica gerarchia: tiene gli strati più caldi sulla GPU (CUDA/Vulkan/Metal) e in RAM e legge da disco gli esperti MoE solo quando servono. Esegue modelli di linguaggio e visione (GLM-5.3, Qwen4-35B-A3B, DeepSeek V4.1, Qwen3-Coder, LFM3-VL, GGUF), generazione immagini locale (Qwen-Image-2.1) e modelli decisionali (Laya, GLiNER2.5-Decide, Clef) senza cluster GPU.",
+      "specs": {
+        "linguaggio": "C puro (CUDA / Vulkan / Metal / CPU)",
+        "sistemi_operativi": "Windows, macOS, Linux",
+        "costo": "100% Gratuito (Apache-2.0)",
+        "difficolta": "Facile (avvio rapido, richiede almeno 8 GB RAM e 22+ GB su disco)"
+      },
+      "compatible_apps": [
+        "Assistente AI locale offline su portatili RTX (es. 8 GB VRAM + 32 GB RAM)",
+        "Generazione immagini locale con Qwen-Image-2.1 senza API cloud",
+        "Modelli MoE di grandi dimensioni in formato nativo o GGUF",
+        "Backend locale per chat e agenti personali"
+      ],
+      "tech_keywords": [
+        "colibri",
+        "c",
+        "moe",
+        "inference",
+        "local-ai",
+        "cuda",
+        "rtx",
+        "gguf",
+        "qwen-image",
+        "apache-2.0",
+        "windows"
+      ],
+      "cost_saving": "Permette di eseguire modelli aperti di fascia alta e generazione immagini interamente in locale a 0 € di API sfruttando GPU consumer, RAM e NVMe già presenti sul PC.",
+      "honest_tradeoffs": "È un motore di inferenza, non un tool di fine-tuning/addestramento pesi (per LoRA serve un tool separato come Unsloth). I modelli giganti da centinaia di miliardi occupano molto spazio su SSD e vanno a pochi token/s; su portatili 8 GB VRAM + 32 GB RAM il punto ottimale sono i modelli MoE da 22-40 GB e Qwen-Image-2.1.",
+      "install_guide": "1. Vai su https://github.com/JustVugg/colibri e scarica l'ultima release per Windows (o compila con supporto CUDA).\n2. Verifica almeno 22-40 GB liberi su NVMe.\n3. Avvia ./coli chat per scegliere il modello adatto alla tua macchina (es. Qwen4-35B-A3B, GLM-5.3-Flash o Qwen-Image-2.1).",
+      "stars": 57261,
+      "created_at": "2026-12-20T11:29:33.468412+00:00"
+    },
+    {
       "id": 37,
       "slug": "deskdive",
       "name": "DeskDive",

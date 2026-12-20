@@ -4,7 +4,7 @@
   <br />
 
   <img src="https://img.shields.io/badge/Libreria_Skill-21_attive-ff1236?style=for-the-badge&labelColor=140407" alt="Skill attive" />
-  <img src="https://img.shields.io/badge/Strumenti-13_attivi-ff1236?style=for-the-badge&labelColor=140407" alt="Strumenti attivi" />
+  <img src="https://img.shields.io/badge/Strumenti-14_attivi-ff1236?style=for-the-badge&labelColor=140407" alt="Strumenti attivi" />
   <img src="https://img.shields.io/badge/Blooderskills-8_moduli-10b981?style=for-the-badge&labelColor=140407" alt="Blooderskills" />
   <img src="https://img.shields.io/badge/Licenza-MIT-fbeef0?style=for-the-badge&labelColor=140407" alt="MIT License" />
   <img src="https://img.shields.io/badge/Python-3.10+-ff4d63?style=for-the-badge&labelColor=140407" alt="Python 3.10+" />
@@ -73,10 +73,11 @@ npx skills add streetkin/BLOODER --skill <nome-skill>
 
 ---
 
-## Strumenti Operativi (13 selezionati)
+## Strumenti Operativi (14 selezionati)
 
 | Strumento | Categoria | Cosa fa in una riga |
 | :--- | :--- | :--- |
+| **[Colibrì (JustVugg)](https://github.com/JustVugg/colibri)** | `Ottimizzazione & Agenti AI` | Motore di inferenza AI gerarchico in C puro (Apache 2.0) che fa girare modelli MoE enormi e generazione immagini (Qwen-Image-2.1) su PC consumer combinando VRAM CUDA, RAM e SSD NVMe. |
 | **[DeskDive](https://github.com/lymvista/DeskDive)** | `Automazione Desktop` | Alternativa ultra-leggera in Rust puro (~12-16 MB, senza Electron/Chromium) a OpenAI Skydive e Freefall: controllo schermo, voce e server MCP stdio per Windows, Linux e macOS. |
 | **[CyberStrike](https://github.com/CyberStrikeus/CyberStrike)** | `Sicurezza & Audit` | Framework open source di penetration testing guidato da agenti AI da terminale (TypeScript/npm + MCP) compatibile con Claude, GPT, Gemini e oltre 150 modelli. |
 | **[NVIDIA PersonaPlex (7B Full-Duplex Voice)](https://github.com/NVIDIA/personaplex)** | `Video & Media` | Modello vocale AI full-duplex da 7B ufficiale NVIDIA (basato su Moshi): ascolta e parla contemporaneamente in locale su GPU RTX con controllo di voce e ruolo. |
